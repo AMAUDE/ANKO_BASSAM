@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grand-Bassam · Plans de lotissement</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" src="logo.png" alt="ANKO Technology"><div><b>ANKO</b><span id="locsub">Grand-Bassam · Plans de Lotissement</span></div></div>
+  <div class="locsel" id="locsel" hidden>
+    <svg class="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <select id="loc" aria-label="Localité"></select>
+    <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <nav id="tabs" aria-label="Fenêtres d'analyse">
+    <button data-mode="overview" class="on">Vue d'ensemble</button>
+    <button data-mode="direction">Direction</button>
+    <button data-mode="conf">Conformité</button>
+    <button data-mode="chev">Chevauchement</button>
+    <button data-mode="actes" hidden>Actes</button>
+  </nav>
+</header>
+<main>
+  <aside id="side"></aside>
+  <section id="mapwrap">
+    <div id="map"></div>
+    <div id="mapctl" class="panel">
+      <button class="ph" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Carte<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="pb">
+        <div class="lbl">Fond de carte</div>
+        <div id="basemap" class="fonds" role="radiogroup" aria-label="Fond de carte"></div>
+        <label class="lbl" for="op">Opacité des lots <output id="opv">60 %</output></label>
+        <input type="range" id="op" min="0" max="100" step="5" value="60">
+        <div id="couches" hidden></div>
+      </div>
+    </div>
+    <div id="legend" class="panel" role="region" aria-label="Légende"></div>
+    <div id="hint"></div>
+    <div id="loader" role="status">Chargement des plans…</div>
+  </section>
+</main>
+<div id="modal" hidden><div class="card"><button class="x" id="mx" aria-label="Fermer">×</button><div id="mbody"></div></div></div>
+<script>window.ANKO_LOCALITE='bassam';window.ANKO_ACTES=true;</script>
+<script src="vendor/maplibre-gl.js"></script>
+<script>document.write('<script src="app.js?v='+Date.now()+'"><\/script>')</script>
+</body>
+</html>

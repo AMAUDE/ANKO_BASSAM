@@ -1,0 +1,4 @@
+node_modules/
+collab.db
+*.log
+data_backup_avant_maj/

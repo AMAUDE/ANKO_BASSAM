@@ -1,0 +1,83 @@
+{
+ "categories": {
+  "type": {
+   "titre": "Type de plan",
+   "valeurs": [
+    {
+     "libelle": "Normal",
+     "couleur": "#2e9e6b",
+     "source": "NORMAL"
+    },
+    {
+     "libelle": "Régularisation",
+     "couleur": "#f0a030",
+     "source": "REGULARISATION"
+    },
+    {
+     "libelle": "Non renseigné",
+     "couleur": "#9aa5b1"
+    }
+   ]
+  },
+  "direction": {
+   "titre": "Source",
+   "note": "DMISSA · DTC : Direction de la Topographie et de la Cartographie · MULCV SECTEUR",
+   "valeurs": [
+    {
+     "libelle": "DMISSA",
+     "couleur": "#1f6fd1",
+     "source": "DMISSA"
+    },
+    {
+     "libelle": "DTC",
+     "couleur": "#8e44ad",
+     "source": "DTC"
+    },
+    {
+     "libelle": "MULCV SECTEUR",
+     "couleur": "#e67e22"
+    }
+   ]
+  },
+  "conformite": {
+   "titre": "Conformité du plan",
+   "note": "Selon le champ « classe » de la couche",
+   "valeurs": [
+    {
+     "libelle": "Non conforme",
+     "couleur": "#d9342b",
+     "source": "non_conforme"
+    },
+    {
+     "libelle": "Conforme",
+     "couleur": "#2e9e6b",
+     "source": "conforme"
+    },
+    {
+     "libelle": "Non renseigné",
+     "couleur": "#9aa5b1"
+    }
+   ]
+  }
+ },
+ "couches": [
+  {
+   "id": "limites",
+   "nom": "Limites des lotissements",
+   "groupe": "Limites",
+   "ordre": 1,
+   "fichier": "limites_lotissements.geojson",
+   "type": "polygone",
+   "couleur": "#0f2a43",
+   "opacite": 0,
+   "epaisseur": 1.6,
+   "champs_info": [
+    "lotissement",
+    "source",
+    "nb_lots",
+    "surface_ha"
+   ],
+   "visible": false
+  }
+ ]
+}

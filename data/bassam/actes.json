@@ -1,0 +1,1005 @@
+{
+"source": "Liste des ACD signés transmis à la Conservation foncière (Direction de la Construction, Grand-Bassam)",
+"periode": "juin 2014 à octobre 2026",
+"date_traitement": "07/12/2026",
+"noms": true,
+"numeros": true,
+"totaux": {
+"non_renseigne": 44,
+"total": 13467,
+"rattache": 12222,
+"incertain": 423,
+"introuvable": 431,
+"sans_geometrie": 343,
+"ambigu": 4
+},
+"lots_carte": 12433,
+"lignes_sans_geometrie": 0,
+"lotissements": [
+{
+"nom": "PAIX",
+"lignes": 2367,
+"rattache": 2186,
+"incertain": 177,
+"ambigu": 0,
+"introuvable": 4,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 2279,
+"classes": [
+2083,
+15,
+8,
+173
+],
+"bbox": [
+-3.853228,
+5.230094,
+-3.821568,
+5.259078
+]
+},
+{
+"nom": "LAKITE",
+"lignes": 1796,
+"rattache": 1783,
+"incertain": 8,
+"ambigu": 0,
+"introuvable": 5,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 1764,
+"classes": [
+1730,
+24,
+2,
+8
+],
+"bbox": [
+-3.830545,
+5.231798,
+-3.803247,
+5.253082
+]
+},
+{
+"nom": "ESPOIR",
+"lignes": 867,
+"rattache": 832,
+"incertain": 15,
+"ambigu": 0,
+"introuvable": 20,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 836,
+"classes": [
+812,
+7,
+2,
+15
+],
+"bbox": [
+-3.781039,
+5.222545,
+-3.757782,
+5.232406
+]
+},
+{
+"nom": "MOCKEY VILLE",
+"lignes": 723,
+"rattache": 687,
+"incertain": 6,
+"ambigu": 0,
+"introuvable": 29,
+"sans_geometrie": 0,
+"non_renseigne": 1,
+"lots_carte": 679,
+"classes": [
+661,
+5,
+7,
+6
+],
+"bbox": [
+-3.772401,
+5.210597,
+-3.758529,
+5.224608
+]
+},
+{
+"nom": "CAFOP II",
+"lignes": 592,
+"rattache": 522,
+"incertain": 48,
+"ambigu": 0,
+"introuvable": 22,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 564,
+"classes": [
+516,
+2,
+1,
+45
+],
+"bbox": [
+-3.760676,
+5.210428,
+-3.742442,
+5.22323
+]
+},
+{
+"nom": "MOCKEY VILLE EXTENSION",
+"lignes": 574,
+"rattache": 554,
+"incertain": 9,
+"ambigu": 0,
+"introuvable": 11,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 555,
+"classes": [
+539,
+7,
+0,
+9
+],
+"bbox": [
+-3.781578,
+5.218809,
+-3.770063,
+5.227548
+]
+},
+{
+"nom": "BETIGBO C",
+"lignes": 562,
+"rattache": 514,
+"incertain": 5,
+"ambigu": 0,
+"introuvable": 43,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 519,
+"classes": [
+514,
+0,
+0,
+5
+],
+"bbox": [
+-3.768018,
+5.248821,
+-3.746709,
+5.262279
+]
+},
+{
+"nom": "MED",
+"lignes": 559,
+"rattache": 550,
+"incertain": 7,
+"ambigu": 0,
+"introuvable": 1,
+"sans_geometrie": 0,
+"non_renseigne": 1,
+"lots_carte": 547,
+"classes": [
+532,
+4,
+5,
+6
+],
+"bbox": [
+-3.85691,
+5.223213,
+-3.83725,
+5.237315
+]
+},
+{
+"nom": "MOOSSOU EXTENSION NORD",
+"lignes": 547,
+"rattache": 514,
+"incertain": 22,
+"ambigu": 1,
+"introuvable": 10,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 530,
+"classes": [
+506,
+1,
+1,
+22
+],
+"bbox": [
+-3.757422,
+5.220016,
+-3.730502,
+5.228944
+]
+},
+{
+"nom": "BETIGBO A",
+"lignes": 506,
+"rattache": 486,
+"incertain": 17,
+"ambigu": 0,
+"introuvable": 3,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 501,
+"classes": [
+483,
+1,
+0,
+17
+],
+"bbox": [
+-3.774405,
+5.250831,
+-3.762491,
+5.27403
+]
+},
+{
+"nom": "BELLE FLEUR",
+"lignes": 440,
+"rattache": 440,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 439,
+"classes": [
+438,
+1,
+0,
+0
+],
+"bbox": [
+-3.820008,
+5.229741,
+-3.798648,
+5.240671
+]
+},
+{
+"nom": "BETIGBO B",
+"lignes": 378,
+"rattache": 377,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 1,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 376,
+"classes": [
+375,
+0,
+1,
+0
+],
+"bbox": [
+-3.761233,
+5.261411,
+-3.746205,
+5.273327
+]
+},
+{
+"nom": "OCEAN CANAL",
+"lignes": 354,
+"rattache": 291,
+"incertain": 9,
+"ambigu": 0,
+"introuvable": 54,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 297,
+"classes": [
+287,
+1,
+0,
+9
+],
+"bbox": [
+-3.675892,
+5.186619,
+-3.66634,
+5.193094
+]
+},
+{
+"nom": "ALK",
+"lignes": 274,
+"rattache": 271,
+"incertain": 1,
+"ambigu": 0,
+"introuvable": 2,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 254,
+"classes": [
+235,
+18,
+0,
+1
+],
+"bbox": [
+-3.787229,
+5.221987,
+-3.781043,
+5.226408
+]
+},
+{
+"nom": "MONDOUKOU VILLAGE",
+"lignes": 236,
+"rattache": 130,
+"incertain": 8,
+"ambigu": 0,
+"introuvable": 98,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 137,
+"classes": [
+129,
+0,
+0,
+8
+],
+"bbox": [
+-3.676798,
+5.185601,
+-3.671868,
+5.191476
+]
+},
+{
+"nom": "OULADINE",
+"lignes": 233,
+"rattache": 217,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 16,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 216,
+"classes": [
+215,
+1,
+0,
+0
+],
+"bbox": [
+-3.654029,
+5.182388,
+-3.647787,
+5.188958
+]
+},
+{
+"nom": "KOUAME KONAN",
+"lignes": 226,
+"rattache": 225,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 1,
+"lots_carte": 225,
+"classes": [
+225,
+0,
+0,
+0
+],
+"bbox": [
+-3.791464,
+5.223438,
+-3.78576,
+5.22766
+]
+},
+{
+"nom": "ANGES",
+"lignes": 197,
+"rattache": 193,
+"incertain": 4,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 197,
+"classes": [
+193,
+0,
+0,
+4
+],
+"bbox": [
+-3.784209,
+5.235729,
+-3.773412,
+5.246426
+]
+},
+{
+"nom": "YAKASSE RESIDENTIEL",
+"lignes": 181,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 181,
+"non_renseigne": 0,
+"lots_carte": 0
+},
+{
+"nom": "ECHENE",
+"lignes": 151,
+"rattache": 132,
+"incertain": 6,
+"ambigu": 0,
+"introuvable": 13,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 138,
+"classes": [
+132,
+0,
+0,
+6
+],
+"bbox": [
+-3.686145,
+5.187062,
+-3.675877,
+5.191256
+]
+},
+{
+"nom": "YAKASSE EXTENSION",
+"lignes": 148,
+"rattache": 74,
+"incertain": 12,
+"ambigu": 0,
+"introuvable": 62,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 86,
+"classes": [
+74,
+0,
+0,
+12
+],
+"bbox": [
+-3.773672,
+5.23549,
+-3.770717,
+5.238682
+]
+},
+{
+"nom": "ANGES RAJOUT",
+"lignes": 131,
+"rattache": 125,
+"incertain": 5,
+"ambigu": 0,
+"introuvable": 1,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 130,
+"classes": [
+125,
+0,
+0,
+5
+],
+"bbox": [
+-3.78673,
+5.242116,
+-3.779094,
+5.249015
+]
+},
+{
+"nom": "CAFOP I",
+"lignes": 125,
+"rattache": 105,
+"incertain": 12,
+"ambigu": 2,
+"introuvable": 5,
+"sans_geometrie": 0,
+"non_renseigne": 1,
+"lots_carte": 113,
+"classes": [
+97,
+4,
+0,
+12
+],
+"bbox": [
+-3.757894,
+5.20707,
+-3.742245,
+5.215746
+]
+},
+{
+"nom": "PERLES CANAL",
+"lignes": 120,
+"rattache": 120,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 116,
+"classes": [
+112,
+3,
+1,
+0
+],
+"bbox": [
+-3.670504,
+5.195281,
+-3.663992,
+5.200514
+]
+},
+{
+"nom": "MAURIADIAYE",
+"lignes": 118,
+"rattache": 113,
+"incertain": 3,
+"ambigu": 0,
+"introuvable": 2,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 116,
+"classes": [
+113,
+0,
+0,
+3
+],
+"bbox": [
+-3.770131,
+5.241302,
+-3.766271,
+5.247253
+]
+},
+{
+"nom": "IMPERIAL II",
+"lignes": 114,
+"rattache": 89,
+"incertain": 10,
+"ambigu": 1,
+"introuvable": 13,
+"sans_geometrie": 0,
+"non_renseigne": 1,
+"lots_carte": 97,
+"classes": [
+85,
+2,
+0,
+10
+],
+"bbox": [
+-3.738125,
+5.212497,
+-3.729502,
+5.222031
+]
+},
+{
+"nom": "DIELIMAR",
+"lignes": 103,
+"rattache": 102,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 1,
+"lots_carte": 102,
+"classes": [
+102,
+0,
+0,
+0
+],
+"bbox": [
+-3.830592,
+5.223461,
+-3.82792,
+5.228716
+]
+},
+{
+"nom": "ARTISANS",
+"lignes": 93,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 93,
+"non_renseigne": 0,
+"lots_carte": 0
+},
+{
+"nom": "MOCKEY VILLE COMPLEMENTAIRE",
+"lignes": 89,
+"rattache": 88,
+"incertain": 1,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 87,
+"classes": [
+84,
+2,
+0,
+1
+],
+"bbox": [
+-3.766167,
+5.223478,
+-3.763273,
+5.228353
+]
+},
+{
+"nom": "CAFOP RESIDENTIEL",
+"lignes": 80,
+"rattache": 78,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 2,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 75,
+"classes": [
+72,
+2,
+1,
+0
+],
+"bbox": [
+-3.743529,
+5.218087,
+-3.73582,
+5.223933
+]
+},
+{
+"nom": "IMPERIAL I",
+"lignes": 70,
+"rattache": 67,
+"incertain": 3,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 70,
+"classes": [
+67,
+0,
+0,
+3
+],
+"bbox": [
+-3.734411,
+5.210195,
+-3.727649,
+5.219876
+]
+},
+{
+"nom": "IMPERIAL III",
+"lignes": 69,
+"rattache": 63,
+"incertain": 2,
+"ambigu": 0,
+"introuvable": 4,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 64,
+"classes": [
+61,
+1,
+0,
+2
+],
+"bbox": [
+-3.744452,
+5.211405,
+-3.735465,
+5.218776
+]
+},
+{
+"nom": "EZE BENIE",
+"lignes": 69,
+"rattache": 68,
+"incertain": 1,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 69,
+"classes": [
+68,
+0,
+0,
+1
+],
+"bbox": [
+-3.678666,
+5.189001,
+-3.67558,
+5.193219
+]
+},
+{
+"nom": "AZUR",
+"lignes": 68,
+"rattache": 66,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 2,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 65,
+"classes": [
+64,
+1,
+0,
+0
+],
+"bbox": [
+-3.759068,
+5.198588,
+-3.754374,
+5.201055
+]
+},
+{
+"nom": "D S IMMOBILIER",
+"lignes": 45,
+"rattache": 44,
+"incertain": 1,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 45,
+"classes": [
+44,
+0,
+0,
+1
+],
+"bbox": [
+-3.709466,
+5.199971,
+-3.705953,
+5.203744
+]
+},
+{
+"nom": "IMPERIAL CONGO",
+"lignes": 41,
+"rattache": 35,
+"incertain": 6,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 41,
+"classes": [
+35,
+0,
+0,
+6
+],
+"bbox": [
+-3.742115,
+5.207707,
+-3.735092,
+5.211926
+]
+},
+{
+"nom": "(lotissement non renseigné)",
+"lignes": 38,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 38,
+"lots_carte": 0
+},
+{
+"nom": "IMPERIAL STADE",
+"lignes": 37,
+"rattache": 36,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 1,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 36,
+"classes": [
+36,
+0,
+0,
+0
+],
+"bbox": [
+-3.735576,
+5.202131,
+-3.732234,
+5.205379
+]
+},
+{
+"nom": "RAGGI ANNE MARIE",
+"lignes": 33,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 33,
+"non_renseigne": 0,
+"lots_carte": 0
+},
+{
+"nom": "FRANCE RESIDENTIEL",
+"lignes": 27,
+"rattache": 15,
+"incertain": 10,
+"ambigu": 0,
+"introuvable": 2,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 24,
+"classes": [
+15,
+0,
+0,
+9
+],
+"bbox": [
+-3.748666,
+5.197288,
+-3.745921,
+5.199443
+]
+},
+{
+"nom": "VILLAGE ARTISANAL",
+"lignes": 23,
+"rattache": 20,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 3,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 19,
+"classes": [
+18,
+0,
+1,
+0
+],
+"bbox": [
+-3.765152,
+5.208335,
+-3.758274,
+5.210533
+]
+},
+{
+"nom": "YAKASSE ESPOIR",
+"lignes": 23,
+"rattache": 8,
+"incertain": 15,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 23,
+"classes": [
+8,
+0,
+0,
+15
+],
+"bbox": [
+-3.780158,
+5.242349,
+-3.778768,
+5.245814
+]
+},
+{
+"nom": "IMPERIAL ODDOS",
+"lignes": 22,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 22,
+"non_renseigne": 0,
+"lots_carte": 0
+},
+{
+"nom": "MOSSOU EXT SUD OUEST",
+"lignes": 12,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 12,
+"non_renseigne": 0,
+"lots_carte": 0
+},
+{
+"nom": "IMPERIAL 1 EXTENSION",
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 2,
+"non_renseigne": 0,
+"lots_carte": 0
+},
+{
+"nom": "IMPERIAL 2 EXTENSION",
+"lignes": 2,
+"rattache": 2,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 0,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 2,
+"classes": [
+2,
+0,
+0,
+0
+],
+"bbox": [
+-3.733366,
+5.219066,
+-3.731433,
+5.22007
+]
+},
+{
+"nom": "VITRE II RESIDENTIEL",
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"ambigu": 0,
+"introuvable": 2,
+"sans_geometrie": 0,
+"non_renseigne": 0,
+"lots_carte": 0
+}
+]
+}

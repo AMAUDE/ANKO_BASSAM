@@ -1,0 +1,10 @@
+{
+ "defaut": "bassam",
+ "localites": [
+  {
+   "id": "bassam",
+   "nom": "Grand-Bassam",
+   "dossier": "bassam"
+  }
+ ]
+}
