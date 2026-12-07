@@ -26,5 +26,15 @@ node build-pages.js
 Le script lit `ANALYSE_SOURCES\ACD_GRAND_BASSAM_SAISIE_RATTACHEMENT.xlsx`, la carte de rattachement
 `ANALYSE_SOURCES\ASSEMBLAGE_GRAND_BASSAM_ACTES_v1.gpkg` et les vectorisations des scans DU (`_scans\georef\vectorisation`).
 
+### Couverture des actes par direction
+Dans la vue Actes, les boutons « Assemblage » montrent soit l'assemblage retenu (un plan par lotissement),
+soit les plans d'une direction (Direction MULCV, DMISSA, DTC) avec les lots qui portent un ACD.
+Chaque lot cité dans un ACD est cherché sur les plans de la direction par lotissement, n° de lot et îlot.
+Fichiers : `actes_directions.json` (chiffres par direction et lotissement), `actes_registre.json` (une ligne par lot cité),
+champs `ac`, `ak`, `ar` ajoutés aux lots de `lots.geojson`. Correspondance plans ↔ lotissements des ACD : `outils/correspondance_plans_acd.json`.
+```
+python outils/actes_par_direction.py "<...>\ACD_GRAND_BASSAM_SAISIE_RATTACHEMENT.xlsx" data/bassam --noms --numeros
+```
+
 ## Mise en ligne (GitHub Pages)
 `node build-pages.js` génère le dossier `docs/`. Dans GitHub : Settings → Pages → Source « Deploy from a branch » → branche `main`, dossier `/docs`.

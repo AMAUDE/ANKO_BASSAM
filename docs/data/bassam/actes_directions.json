@@ -1,0 +1,1576 @@
+{
+"MULCV SECTEUR": {
+"libelle": "Direction MULCV",
+"lotissements": [
+{
+"nom": "PAIX",
+"plans": [
+43
+],
+"lignes": 2367,
+"rattache": 1877,
+"incertain": 160,
+"introuvable": 307,
+"ambigu": 23,
+"sans_plan": 0
+},
+{
+"nom": "LAKITE",
+"plans": [
+82
+],
+"lignes": 1796,
+"rattache": 1315,
+"incertain": 7,
+"introuvable": 474,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ESPOIR",
+"plans": [
+7,
+8
+],
+"lignes": 867,
+"rattache": 654,
+"incertain": 161,
+"introuvable": 52,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOCKEY VILLE",
+"plans": [
+90
+],
+"lignes": 723,
+"rattache": 694,
+"incertain": 15,
+"introuvable": 14,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "CAFOP II",
+"plans": [
+23
+],
+"lignes": 592,
+"rattache": 453,
+"incertain": 113,
+"introuvable": 23,
+"ambigu": 3,
+"sans_plan": 0
+},
+{
+"nom": "MOCKEY VILLE EXTENSION",
+"plans": [
+93,
+119
+],
+"lignes": 574,
+"rattache": 555,
+"incertain": 9,
+"introuvable": 10,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BETIGBO C",
+"plans": [
+14
+],
+"lignes": 562,
+"rattache": 117,
+"incertain": 1,
+"introuvable": 444,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MED",
+"plans": [
+49
+],
+"lignes": 559,
+"rattache": 402,
+"incertain": 104,
+"introuvable": 53,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOOSSOU EXTENSION NORD",
+"plans": [
+102
+],
+"lignes": 547,
+"rattache": 514,
+"incertain": 22,
+"introuvable": 10,
+"ambigu": 1,
+"sans_plan": 0
+},
+{
+"nom": "BETIGBO A",
+"plans": [
+10
+],
+"lignes": 506,
+"rattache": 118,
+"incertain": 3,
+"introuvable": 385,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BELLE FLEUR",
+"plans": [
+31
+],
+"lignes": 440,
+"rattache": 440,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BETIGBO B",
+"plans": [
+12
+],
+"lignes": 378,
+"rattache": 116,
+"incertain": 1,
+"introuvable": 261,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "OCEAN CANAL",
+"plans": [
+110
+],
+"lignes": 354,
+"rattache": 291,
+"incertain": 9,
+"introuvable": 54,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ALK",
+"plans": [
+1
+],
+"lignes": 274,
+"rattache": 273,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MONDOUKOU VILLAGE",
+"plans": [
+100
+],
+"lignes": 236,
+"rattache": 130,
+"incertain": 8,
+"introuvable": 98,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "OULADINE",
+"plans": [
+51
+],
+"lignes": 233,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 233,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "KOUAME KONAN",
+"plans": [
+79
+],
+"lignes": 226,
+"rattache": 225,
+"incertain": 0,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ANGES",
+"plans": [],
+"lignes": 197,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 197
+},
+{
+"nom": "YAKASSE RESIDENTIEL",
+"plans": [
+138
+],
+"lignes": 181,
+"rattache": 180,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ECHENE",
+"plans": [
+58
+],
+"lignes": 151,
+"rattache": 132,
+"incertain": 6,
+"introuvable": 13,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "YAKASSE EXTENSION",
+"plans": [
+137
+],
+"lignes": 148,
+"rattache": 74,
+"incertain": 12,
+"introuvable": 62,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ANGES RAJOUT",
+"plans": [
+37
+],
+"lignes": 131,
+"rattache": 128,
+"incertain": 1,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "CAFOP I",
+"plans": [
+20
+],
+"lignes": 125,
+"rattache": 99,
+"incertain": 15,
+"introuvable": 11,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "PERLES CANAL",
+"plans": [
+84
+],
+"lignes": 120,
+"rattache": 120,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MAURIADIAYE",
+"plans": [
+89
+],
+"lignes": 118,
+"rattache": 113,
+"incertain": 3,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL II",
+"plans": [
+68
+],
+"lignes": 114,
+"rattache": 89,
+"incertain": 10,
+"introuvable": 14,
+"ambigu": 1,
+"sans_plan": 0
+},
+{
+"nom": "DIELIMAR",
+"plans": [],
+"lignes": 103,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 103
+},
+{
+"nom": "ARTISANS",
+"plans": [
+28
+],
+"lignes": 93,
+"rattache": 92,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOCKEY VILLE COMPLEMENTAIRE",
+"plans": [
+91,
+94
+],
+"lignes": 89,
+"rattache": 88,
+"incertain": 0,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "CAFOP RESIDENTIEL",
+"plans": [
+25
+],
+"lignes": 80,
+"rattache": 72,
+"incertain": 7,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL I",
+"plans": [
+67
+],
+"lignes": 70,
+"rattache": 66,
+"incertain": 3,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL III",
+"plans": [
+69
+],
+"lignes": 69,
+"rattache": 58,
+"incertain": 5,
+"introuvable": 6,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "EZE BENIE",
+"plans": [
+62
+],
+"lignes": 69,
+"rattache": 68,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "AZUR",
+"plans": [
+4
+],
+"lignes": 68,
+"rattache": 66,
+"incertain": 0,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "D S IMMOBILIER",
+"plans": [
+40
+],
+"lignes": 45,
+"rattache": 45,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL CONGO",
+"plans": [
+71
+],
+"lignes": 41,
+"rattache": 34,
+"incertain": 5,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL STADE",
+"plans": [
+77
+],
+"lignes": 37,
+"rattache": 35,
+"incertain": 1,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "RAGGI ANNE MARIE",
+"plans": [
+122
+],
+"lignes": 33,
+"rattache": 32,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "FRANCE RESIDENTIEL",
+"plans": [
+63
+],
+"lignes": 27,
+"rattache": 24,
+"incertain": 2,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "VILLAGE ARTISANAL",
+"plans": [
+127
+],
+"lignes": 23,
+"rattache": 22,
+"incertain": 0,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "YAKASSE ESPOIR",
+"plans": [],
+"lignes": 23,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 23
+},
+{
+"nom": "IMPERIAL ODDOS",
+"plans": [
+75
+],
+"lignes": 22,
+"rattache": 17,
+"incertain": 4,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOSSOU EXT SUD OUEST",
+"plans": [],
+"lignes": 12,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 12
+},
+{
+"nom": "IMPERIAL 1 EXTENSION",
+"plans": [],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 2
+},
+{
+"nom": "IMPERIAL 2 EXTENSION",
+"plans": [],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 2
+},
+{
+"nom": "VITRE II RESIDENTIEL",
+"plans": [
+133
+],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+}
+],
+"lots_avec_acd": 11284,
+"plans": 77,
+"plans_avec_acd": 43
+},
+"DMISSA": {
+"libelle": "DMISSA",
+"lotissements": [
+{
+"nom": "PAIX",
+"plans": [
+33
+],
+"lignes": 2367,
+"rattache": 709,
+"incertain": 111,
+"introuvable": 1547,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "LAKITE",
+"plans": [
+81
+],
+"lignes": 1796,
+"rattache": 1783,
+"incertain": 8,
+"introuvable": 5,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ESPOIR",
+"plans": [
+6
+],
+"lignes": 867,
+"rattache": 832,
+"incertain": 15,
+"introuvable": 20,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOCKEY VILLE",
+"plans": [
+66
+],
+"lignes": 723,
+"rattache": 687,
+"incertain": 6,
+"introuvable": 30,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "CAFOP II",
+"plans": [
+22
+],
+"lignes": 592,
+"rattache": 522,
+"incertain": 48,
+"introuvable": 22,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOCKEY VILLE EXTENSION",
+"plans": [
+96
+],
+"lignes": 574,
+"rattache": 554,
+"incertain": 9,
+"introuvable": 11,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BETIGBO C",
+"plans": [
+17
+],
+"lignes": 562,
+"rattache": 514,
+"incertain": 5,
+"introuvable": 43,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MED",
+"plans": [
+47
+],
+"lignes": 559,
+"rattache": 546,
+"incertain": 8,
+"introuvable": 5,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOOSSOU EXTENSION NORD",
+"plans": [
+103,
+104
+],
+"lignes": 547,
+"rattache": 536,
+"incertain": 10,
+"introuvable": 0,
+"ambigu": 1,
+"sans_plan": 0
+},
+{
+"nom": "BETIGBO A",
+"plans": [
+15
+],
+"lignes": 506,
+"rattache": 500,
+"incertain": 3,
+"introuvable": 3,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BELLE FLEUR",
+"plans": [
+5
+],
+"lignes": 440,
+"rattache": 440,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BETIGBO B",
+"plans": [
+16
+],
+"lignes": 378,
+"rattache": 377,
+"incertain": 0,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "OCEAN CANAL",
+"plans": [
+112
+],
+"lignes": 354,
+"rattache": 291,
+"incertain": 9,
+"introuvable": 54,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ALK",
+"plans": [
+87
+],
+"lignes": 274,
+"rattache": 273,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MONDOUKOU VILLAGE",
+"plans": [
+99
+],
+"lignes": 236,
+"rattache": 139,
+"incertain": 4,
+"introuvable": 93,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "OULADINE",
+"plans": [
+50
+],
+"lignes": 233,
+"rattache": 217,
+"incertain": 0,
+"introuvable": 16,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "KOUAME KONAN",
+"plans": [
+80
+],
+"lignes": 226,
+"rattache": 225,
+"incertain": 0,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ANGES",
+"plans": [
+34
+],
+"lignes": 197,
+"rattache": 193,
+"incertain": 4,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "YAKASSE RESIDENTIEL",
+"plans": [],
+"lignes": 181,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 181
+},
+{
+"nom": "ECHENE",
+"plans": [
+57
+],
+"lignes": 151,
+"rattache": 139,
+"incertain": 0,
+"introuvable": 12,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "YAKASSE EXTENSION",
+"plans": [
+136
+],
+"lignes": 148,
+"rattache": 78,
+"incertain": 10,
+"introuvable": 60,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ANGES RAJOUT",
+"plans": [
+36
+],
+"lignes": 131,
+"rattache": 130,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "CAFOP I",
+"plans": [
+19
+],
+"lignes": 125,
+"rattache": 105,
+"incertain": 12,
+"introuvable": 6,
+"ambigu": 2,
+"sans_plan": 0
+},
+{
+"nom": "PERLES CANAL",
+"plans": [
+83
+],
+"lignes": 120,
+"rattache": 120,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MAURIADIAYE",
+"plans": [],
+"lignes": 118,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 118
+},
+{
+"nom": "IMPERIAL II",
+"plans": [
+73
+],
+"lignes": 114,
+"rattache": 90,
+"incertain": 9,
+"introuvable": 14,
+"ambigu": 1,
+"sans_plan": 0
+},
+{
+"nom": "DIELIMAR",
+"plans": [
+39
+],
+"lignes": 103,
+"rattache": 102,
+"incertain": 0,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "ARTISANS",
+"plans": [],
+"lignes": 93,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 93
+},
+{
+"nom": "MOCKEY VILLE COMPLEMENTAIRE",
+"plans": [
+95
+],
+"lignes": 89,
+"rattache": 88,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "CAFOP RESIDENTIEL",
+"plans": [
+24
+],
+"lignes": 80,
+"rattache": 78,
+"incertain": 0,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL I",
+"plans": [
+72
+],
+"lignes": 70,
+"rattache": 67,
+"incertain": 3,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL III",
+"plans": [
+74
+],
+"lignes": 69,
+"rattache": 63,
+"incertain": 2,
+"introuvable": 4,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "EZE BENIE",
+"plans": [
+61
+],
+"lignes": 69,
+"rattache": 68,
+"incertain": 1,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "AZUR",
+"plans": [
+3
+],
+"lignes": 68,
+"rattache": 66,
+"incertain": 0,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "D S IMMOBILIER",
+"plans": [
+32
+],
+"lignes": 45,
+"rattache": 45,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL CONGO",
+"plans": [
+70
+],
+"lignes": 41,
+"rattache": 35,
+"incertain": 6,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "IMPERIAL STADE",
+"plans": [
+76
+],
+"lignes": 37,
+"rattache": 36,
+"incertain": 0,
+"introuvable": 1,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "RAGGI ANNE MARIE",
+"plans": [],
+"lignes": 33,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 33
+},
+{
+"nom": "FRANCE RESIDENTIEL",
+"plans": [
+121
+],
+"lignes": 27,
+"rattache": 15,
+"incertain": 10,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "VILLAGE ARTISANAL",
+"plans": [
+126
+],
+"lignes": 23,
+"rattache": 20,
+"incertain": 0,
+"introuvable": 3,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "YAKASSE ESPOIR",
+"plans": [],
+"lignes": 23,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 23
+},
+{
+"nom": "IMPERIAL ODDOS",
+"plans": [],
+"lignes": 22,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 22
+},
+{
+"nom": "MOSSOU EXT SUD OUEST",
+"plans": [],
+"lignes": 12,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 12
+},
+{
+"nom": "IMPERIAL 1 EXTENSION",
+"plans": [],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 2
+},
+{
+"nom": "IMPERIAL 2 EXTENSION",
+"plans": [],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 2
+},
+{
+"nom": "VITRE II RESIDENTIEL",
+"plans": [],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 2
+}
+],
+"lots_avec_acd": 11425,
+"plans": 50,
+"plans_avec_acd": 37
+},
+"DTC": {
+"libelle": "DTC",
+"lotissements": [
+{
+"nom": "PAIX",
+"plans": [
+42
+],
+"lignes": 2367,
+"rattache": 1877,
+"incertain": 160,
+"introuvable": 307,
+"ambigu": 23,
+"sans_plan": 0
+},
+{
+"nom": "LAKITE",
+"plans": [],
+"lignes": 1796,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 1796
+},
+{
+"nom": "ESPOIR",
+"plans": [],
+"lignes": 867,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 867
+},
+{
+"nom": "MOCKEY VILLE",
+"plans": [],
+"lignes": 723,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 723
+},
+{
+"nom": "CAFOP II",
+"plans": [],
+"lignes": 592,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 592
+},
+{
+"nom": "MOCKEY VILLE EXTENSION",
+"plans": [
+92
+],
+"lignes": 574,
+"rattache": 555,
+"incertain": 9,
+"introuvable": 10,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BETIGBO C",
+"plans": [
+13
+],
+"lignes": 562,
+"rattache": 117,
+"incertain": 1,
+"introuvable": 444,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MED",
+"plans": [
+48
+],
+"lignes": 559,
+"rattache": 402,
+"incertain": 104,
+"introuvable": 53,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "MOOSSOU EXTENSION NORD",
+"plans": [],
+"lignes": 547,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 547
+},
+{
+"nom": "BETIGBO A",
+"plans": [
+9
+],
+"lignes": 506,
+"rattache": 118,
+"incertain": 3,
+"introuvable": 385,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "BELLE FLEUR",
+"plans": [],
+"lignes": 440,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 440
+},
+{
+"nom": "BETIGBO B",
+"plans": [
+11
+],
+"lignes": 378,
+"rattache": 116,
+"incertain": 1,
+"introuvable": 261,
+"ambigu": 0,
+"sans_plan": 0
+},
+{
+"nom": "OCEAN CANAL",
+"plans": [],
+"lignes": 354,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 354
+},
+{
+"nom": "ALK",
+"plans": [],
+"lignes": 274,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 274
+},
+{
+"nom": "MONDOUKOU VILLAGE",
+"plans": [],
+"lignes": 236,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 236
+},
+{
+"nom": "OULADINE",
+"plans": [],
+"lignes": 233,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 233
+},
+{
+"nom": "KOUAME KONAN",
+"plans": [],
+"lignes": 226,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 226
+},
+{
+"nom": "ANGES",
+"plans": [],
+"lignes": 197,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 197
+},
+{
+"nom": "YAKASSE RESIDENTIEL",
+"plans": [],
+"lignes": 181,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 181
+},
+{
+"nom": "ECHENE",
+"plans": [],
+"lignes": 151,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 151
+},
+{
+"nom": "YAKASSE EXTENSION",
+"plans": [],
+"lignes": 148,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 148
+},
+{
+"nom": "ANGES RAJOUT",
+"plans": [],
+"lignes": 131,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 131
+},
+{
+"nom": "CAFOP I",
+"plans": [],
+"lignes": 125,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 125
+},
+{
+"nom": "PERLES CANAL",
+"plans": [],
+"lignes": 120,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 120
+},
+{
+"nom": "MAURIADIAYE",
+"plans": [],
+"lignes": 118,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 118
+},
+{
+"nom": "IMPERIAL II",
+"plans": [],
+"lignes": 114,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 114
+},
+{
+"nom": "DIELIMAR",
+"plans": [],
+"lignes": 103,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 103
+},
+{
+"nom": "ARTISANS",
+"plans": [],
+"lignes": 93,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 93
+},
+{
+"nom": "MOCKEY VILLE COMPLEMENTAIRE",
+"plans": [],
+"lignes": 89,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 89
+},
+{
+"nom": "CAFOP RESIDENTIEL",
+"plans": [],
+"lignes": 80,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 80
+},
+{
+"nom": "IMPERIAL I",
+"plans": [],
+"lignes": 70,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 70
+},
+{
+"nom": "IMPERIAL III",
+"plans": [],
+"lignes": 69,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 69
+},
+{
+"nom": "EZE BENIE",
+"plans": [],
+"lignes": 69,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 69
+},
+{
+"nom": "AZUR",
+"plans": [],
+"lignes": 68,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 68
+},
+{
+"nom": "D S IMMOBILIER",
+"plans": [],
+"lignes": 45,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 45
+},
+{
+"nom": "IMPERIAL CONGO",
+"plans": [],
+"lignes": 41,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 41
+},
+{
+"nom": "IMPERIAL STADE",
+"plans": [],
+"lignes": 37,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 37
+},
+{
+"nom": "RAGGI ANNE MARIE",
+"plans": [],
+"lignes": 33,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 33
+},
+{
+"nom": "FRANCE RESIDENTIEL",
+"plans": [],
+"lignes": 27,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 27
+},
+{
+"nom": "VILLAGE ARTISANAL",
+"plans": [],
+"lignes": 23,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 23
+},
+{
+"nom": "YAKASSE ESPOIR",
+"plans": [],
+"lignes": 23,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 23
+},
+{
+"nom": "IMPERIAL ODDOS",
+"plans": [],
+"lignes": 22,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 22
+},
+{
+"nom": "MOSSOU EXT SUD OUEST",
+"plans": [],
+"lignes": 12,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 12
+},
+{
+"nom": "IMPERIAL 1 EXTENSION",
+"plans": [],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 2
+},
+{
+"nom": "IMPERIAL 2 EXTENSION",
+"plans": [],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 0,
+"ambigu": 0,
+"sans_plan": 2
+},
+{
+"nom": "VITRE II RESIDENTIEL",
+"plans": [
+132
+],
+"lignes": 2,
+"rattache": 0,
+"incertain": 0,
+"introuvable": 2,
+"ambigu": 0,
+"sans_plan": 0
+}
+],
+"lots_avec_acd": 3483,
+"plans": 13,
+"plans_avec_acd": 7
+}
+}
