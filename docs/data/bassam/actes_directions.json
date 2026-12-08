@@ -1,6 +1,6 @@
 {
 "MULCV SECTEUR": {
-"libelle": "Direction MULCV",
+"libelle": "Direction de Bassam",
 "lotissements": [
 {
 "nom": "PAIX",
@@ -8,10 +8,10 @@
 43
 ],
 "lignes": 2367,
-"rattache": 1877,
-"incertain": 160,
-"introuvable": 307,
-"ambigu": 23,
+"rattache": 2037,
+"incertain": 31,
+"introuvable": 144,
+"ambigu": 155,
 "sans_plan": 0
 },
 {
@@ -20,9 +20,9 @@
 82
 ],
 "lignes": 1796,
-"rattache": 1315,
-"incertain": 7,
-"introuvable": 474,
+"rattache": 1752,
+"incertain": 11,
+"introuvable": 33,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -33,22 +33,23 @@
 8
 ],
 "lignes": 867,
-"rattache": 654,
-"incertain": 161,
-"introuvable": 52,
-"ambigu": 0,
+"rattache": 662,
+"incertain": 160,
+"introuvable": 43,
+"ambigu": 2,
 "sans_plan": 0
 },
 {
 "nom": "MOCKEY VILLE",
 "plans": [
-90
+90,
+93
 ],
 "lignes": 723,
-"rattache": 694,
-"incertain": 15,
-"introuvable": 14,
-"ambigu": 0,
+"rattache": 695,
+"incertain": 17,
+"introuvable": 10,
+"ambigu": 1,
 "sans_plan": 0
 },
 {
@@ -57,10 +58,10 @@
 23
 ],
 "lignes": 592,
-"rattache": 453,
-"incertain": 113,
-"introuvable": 23,
-"ambigu": 3,
+"rattache": 511,
+"incertain": 55,
+"introuvable": 24,
+"ambigu": 2,
 "sans_plan": 0
 },
 {
@@ -70,9 +71,9 @@
 119
 ],
 "lignes": 574,
-"rattache": 555,
-"incertain": 9,
-"introuvable": 10,
+"rattache": 558,
+"incertain": 13,
+"introuvable": 3,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -82,9 +83,9 @@
 14
 ],
 "lignes": 562,
-"rattache": 117,
-"incertain": 1,
-"introuvable": 444,
+"rattache": 548,
+"incertain": 5,
+"introuvable": 9,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -94,9 +95,9 @@
 49
 ],
 "lignes": 559,
-"rattache": 402,
-"incertain": 104,
-"introuvable": 53,
+"rattache": 512,
+"incertain": 36,
+"introuvable": 11,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -106,10 +107,10 @@
 102
 ],
 "lignes": 547,
-"rattache": 514,
-"incertain": 22,
-"introuvable": 10,
-"ambigu": 1,
+"rattache": 527,
+"incertain": 16,
+"introuvable": 2,
+"ambigu": 2,
 "sans_plan": 0
 },
 {
@@ -118,10 +119,10 @@
 10
 ],
 "lignes": 506,
-"rattache": 118,
-"incertain": 3,
-"introuvable": 385,
-"ambigu": 0,
+"rattache": 482,
+"incertain": 16,
+"introuvable": 7,
+"ambigu": 1,
 "sans_plan": 0
 },
 {
@@ -142,9 +143,9 @@
 12
 ],
 "lignes": 378,
-"rattache": 116,
-"incertain": 1,
-"introuvable": 261,
+"rattache": 376,
+"incertain": 0,
+"introuvable": 2,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -154,9 +155,9 @@
 110
 ],
 "lignes": 354,
-"rattache": 291,
-"incertain": 9,
-"introuvable": 54,
+"rattache": 292,
+"incertain": 10,
+"introuvable": 52,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -178,9 +179,9 @@
 100
 ],
 "lignes": 236,
-"rattache": 130,
-"incertain": 8,
-"introuvable": 98,
+"rattache": 137,
+"incertain": 7,
+"introuvable": 92,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -190,9 +191,9 @@
 51
 ],
 "lignes": 233,
-"rattache": 0,
+"rattache": 217,
 "incertain": 0,
-"introuvable": 233,
+"introuvable": 16,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -248,10 +249,10 @@
 137
 ],
 "lignes": 148,
-"rattache": 74,
-"incertain": 12,
-"introuvable": 62,
-"ambigu": 0,
+"rattache": 73,
+"incertain": 13,
+"introuvable": 61,
+"ambigu": 1,
 "sans_plan": 0
 },
 {
@@ -269,12 +270,13 @@
 {
 "nom": "CAFOP I",
 "plans": [
-20
+20,
+23
 ],
 "lignes": 125,
-"rattache": 99,
-"incertain": 15,
-"introuvable": 11,
+"rattache": 102,
+"incertain": 13,
+"introuvable": 10,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -296,9 +298,9 @@
 89
 ],
 "lignes": 118,
-"rattache": 113,
-"incertain": 3,
-"introuvable": 2,
+"rattache": 116,
+"incertain": 1,
+"introuvable": 1,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -308,10 +310,10 @@
 68
 ],
 "lignes": 114,
-"rattache": 89,
-"incertain": 10,
-"introuvable": 14,
-"ambigu": 1,
+"rattache": 90,
+"incertain": 9,
+"introuvable": 13,
+"ambigu": 2,
 "sans_plan": 0
 },
 {
@@ -368,8 +370,8 @@
 ],
 "lignes": 70,
 "rattache": 66,
-"incertain": 3,
-"introuvable": 1,
+"incertain": 2,
+"introuvable": 2,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -380,8 +382,8 @@
 ],
 "lignes": 69,
 "rattache": 58,
-"incertain": 5,
-"introuvable": 6,
+"incertain": 6,
+"introuvable": 5,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -427,9 +429,9 @@
 71
 ],
 "lignes": 41,
-"rattache": 34,
+"rattache": 31,
 "incertain": 5,
-"introuvable": 2,
+"introuvable": 5,
 "ambigu": 0,
 "sans_plan": 0
 },
@@ -546,9 +548,10 @@
 "sans_plan": 0
 }
 ],
-"lots_avec_acd": 11284,
+"lots_avec_acd": 13071,
 "plans": 77,
-"plans_avec_acd": 43
+"plans_avec_acd": 42,
+"numeros_seuls": true
 },
 "DMISSA": {
 "libelle": "DMISSA",

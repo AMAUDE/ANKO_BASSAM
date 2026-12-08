@@ -21,7 +21,7 @@
   },
   "direction": {
    "titre": "Source",
-   "note": "DMISSA · DTC : Direction de la Topographie et de la Cartographie · MULCV SECTEUR",
+   "note": "DMISSA · DTC : Direction de la Topographie et de la Cartographie · Direction de Bassam : plans du secteur MULCV (77 lotissements)",
    "valeurs": [
     {
      "libelle": "DMISSA",
@@ -34,14 +34,14 @@
      "source": "DTC"
     },
     {
-     "libelle": "MULCV SECTEUR",
+     "libelle": "Direction de Bassam",
      "couleur": "#e67e22"
     }
    ]
   },
   "conformite": {
    "titre": "Conformité du plan",
-   "note": "Selon le champ « classe » de la couche",
+   "note": "DMISSA et DTC : champ « classe » de la couche ; Direction de Bassam : champ « conforme » de la couche Limite de lotissement",
    "valeurs": [
     {
      "libelle": "Non conforme",
@@ -74,6 +74,8 @@
    "champs_info": [
     "lotissement",
     "source",
+    "conforme",
+    "plans",
     "nb_lots",
     "surface_ha"
    ],

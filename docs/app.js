@@ -97,7 +97,7 @@ async function boot(forcee){
   const code=(k,v)=>{const n=norm(v).trim(),i=CFG.categories[k].valeurs.slice(0,2).findIndex(x=>x.source!=null&&norm(x.source).trim()===n);return i<0?2:i};
   plans=p.map(x=>({...x,t:code('type',x.type),s:code('direction',x.source),a:x.arrete?1:0,cf:code('conformite',x.conformite),k:norm(x.nom+' '+(x.barcode||''))}));
   plans.forEach(x=>byId[x.id]=x);
-  zones=z.features.filter(f=>f.geometry).map(f=>({id:f.properties.id,plans:f.properties.plans||[],conflit:!!f.properties.conflit,nature:f.properties.type_chev||null,bbox:bboxOf(f.geometry)}));
+  zones=z.features.filter(f=>f.geometry).map(f=>({id:f.properties.id,plans:f.properties.plans||[],conflit:!!f.properties.conflit,nature:f.properties.type_chev||null,st:f.properties.st||null,bbox:bboxOf(f.geometry)}));
   initMap(l,z);
 }
 function bboxOf(g){let a=[1e9,1e9,-1e9,-1e9];const w=c=>{if(typeof c[0]==='number'){a=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[2],c[0]),Math.max(a[3],c[1])]}else c.forEach(w)};w(g.coordinates);return a}
@@ -462,11 +462,14 @@ function paireZone(z){const ps=z.plans.map(i=>byId[i]).filter(Boolean),rg={};ps.
   const src=Object.keys(rg).sort((a,b)=>(rg[a]-rg[b])||a.localeCompare(b));
   if(!src.length||src.length>2||src.some(v=>!v||norm(v).startsWith('non renseign')))return 'AUTRE';
   return src.length===1?src[0]+' ↔ '+src[0]:src.join(' ↔ ')}
+/* libellé d'une combinaison : la direction elle-même (chevauchement interne), ou « Entre X et Y » */
+function libPaire(k){if(k==='AUTRE')return 'Autres combinaisons';const lab=v=>{const p=plans.find(x=>String(x.source||'').trim().toUpperCase()===v);return p?SRC_LAB[p.s]:v};
+  const a=k.split(' ↔ ');return a[0]===a[1]?lab(a[0]):'Entre '+lab(a[0])+' et '+lab(a[1])}
 function PAIRES(){const n={};zones.forEach(z=>{const k=paireZone(z);n[k]=(n[k]||0)+1});
   const meme=k=>{const a=k.split(' ↔ ');return a.length===2&&a[0]===a[1]};
   const ks=Object.keys(n).filter(k=>k!=='AUTRE').sort((a,b)=>(meme(b)-meme(a))||(n[b]-n[a])||a.localeCompare(b));
-  if(n.AUTRE)ks.push('AUTRE');return ks.map(k=>({id:k,lib:k==='AUTRE'?'Autres combinaisons':k,n:n[k]}))}
-const NATURES=[{id:'plans différents',lib:'Plans différents'},{id:'même plan',lib:'Même plan (2 sources)'}];
+  if(n.AUTRE)ks.push('AUTRE');return ks.map(k=>({id:k,lib:libPaire(k),n:n[k]}))}
+const NATURES=[{id:'superposition',lib:'Lots superposés'},{id:'plan en double',lib:'Plan en double'},{id:'débord en limite',lib:'Débord en limite'},{id:'limites seulement',lib:'Limites seulement'},{id:'plans différents',lib:'Plans différents'},{id:'même plan',lib:'Même plan (2 sources)'}];
 function zonesVisibles(){return zones.filter(z=>(!S.paire||paireZone(z)===S.paire)&&(!S.nat||z.nature===S.nat))}
 function chevHTML(){
   const ids=new Set(zones.flatMap(z=>z.plans));
@@ -478,14 +481,16 @@ function chevHTML(){
       <div class="kv" style="margin-top:8px"><span>Code-barre</span><b>${esc(p.barcode||'—')}</b><span>Direction</span><b>${esc(SRC_LAB[p.s])}</b><span>Type</span><b>${esc(TYPE_LAB[p.t])}</b><span>N° d'arrêté</span><b>${p.arrete?esc(p.arrete):'—'}</b><span>Autres zones</span><b>${(cnt[p.id]||1)-1}</b></div>
       <div style="margin-top:8px"><button class="btn sec2" onclick="goPlan(${p.id})">Voir ce lotissement</button></div></div>`;
     return `<div class="sec"><button class="btn sec2" onclick="clearZone()">← Toutes les zones</button></div>
+      ${z.st?`<div class="sec"><h3>${esc(z.st.a)} × ${esc(z.st.b)}</h3><div class="kv"><span>Nature</span><b>${esc((NATURES.find(x=>x.id===z.nature)||{lib:z.nature}).lib)}</b><span>Paires de lots</span><b>${fmt(z.st.paires)}</b><span>Superposés (80 % ou plus)</span><b>${fmt(z.st.sup)}</b><span>Partiels (10 à 80 %)</span><b>${fmt(z.st.par)}</b><span>Débord en limite</span><b>${fmt(z.st.deb)}</b><span>Même îlot et même lot</span><b>${fmt(z.st.meme)}</b><span>Paires avec un ACD</span><b>${fmt(z.st.acd)}</b></div></div>`:''}
       <div class="sec"><h3>Zone de chevauchement n° ${z.id}</h3>${z.plans.length?z.plans.map((id,i)=>box(byId[id],ZCOL[i],ZLET[i])).join(''):'<div class="empty">Aucun lotissement de l’assemblage dans cette zone.</div>'}
       <div style="font-size:12.5px;color:var(--mut)">${z.conflit?'Les lots en couleur sont ceux qui se superposent ; les autres lots des lotissements concernés apparaissent en transparence.':'Zone identifiée : aucun lot ne se superpose dans l’assemblage actuel ; les lots des lotissements concernés sont affichés en transparence.'}</div></div>
       <div class="sec"><h3>Discussion sur cette zone</h3><div id="cmt"></div></div>`;
   }
   return `<div class="sec"><div class="kpi kpi-loc"><b>${ids.size}</b><span>lotissement${ids.size>1?'s':''} concerné${ids.size>1?'s':''} par un chevauchement</span></div></div>
-  <div class="sec"><div class="sech"><h3>Type de chevauchement</h3>${S.paire||S.nat?'<button class="lnk" id="reset">↺ Tous</button>':''}</div>
+  <div class="sec"><div class="sech"><h3>Chevauchements par direction</h3>${S.paire||S.nat?'<button class="lnk" id="reset">↺ Tous</button>':''}</div>
     <div class="chips" id="fPaire">${PAIRES().map(x=>`<button class="chip ${S.paire===x.id?'on':''}" aria-pressed="${S.paire===x.id}" data-pa="${esc(x.id)}">${esc(x.lib)} <b>${x.n}</b></button>`).join('')}</div></div>
-  ${zones.some(z=>z.nature)?`<div class="sec"><h3>Nature du chevauchement</h3><div class="chips" id="fNat">${NATURES.map(x=>{const n=zones.filter(z=>z.nature===x.id).length;return `<button class="chip ${S.nat===x.id?'on':''}" aria-pressed="${S.nat===x.id}" data-na="${esc(x.id)}">${esc(x.lib)} <b>${n}</b></button>`}).join('')}</div></div>`:''}
+  ${zones.some(z=>z.nature)?`<div class="sec"><h3>Nature du chevauchement</h3><div class="chips" id="fNat">${NATURES.filter(x=>zones.some(z=>z.nature===x.id&&(!S.paire||paireZone(z)===S.paire))).map(x=>{const n=zones.filter(z=>z.nature===x.id&&(!S.paire||paireZone(z)===S.paire)).length;return `<button class="chip ${S.nat===x.id?'on':''}" aria-pressed="${S.nat===x.id}" data-na="${esc(x.id)}">${esc(x.lib)} <b>${n}</b></button>`}).join('')}</div></div>`:''}
+  <div style="font-size:12px;color:var(--mut);margin:-4px 0 10px">Chaque direction est montrée avec les chevauchements entre ses propres plans. Direction de Bassam : chevauchements repérés à partir de la couche Limite de lotissement, lot par lot.</div>
   <div class="sec"><div class="boite ${S.liste||S.paire||S.nat?'ouverte':''}" id="boite"><button class="bh" id="bh" aria-expanded="${!!(S.liste||S.paire||S.nat)}" aria-controls="list"><span id="lhz">Zones de chevauchement</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="list" id="list"></div></div></div>`;
 }
 window.goPlan=id=>{S.mode='overview';S.confs=new Set([0,1,2]);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.mode==='overview'));S.zone=null;S.types=new Set();S.arr='all';selectPlan(id)};
@@ -604,7 +609,7 @@ function onActeClick(e){
     `<div style="margin-top:6px">${tag(ACLAB[pr.k],ACOL[pr.k])}</div>`];
   infobulle(e.lngLat,esc(pr.n||''),lignes.join(''));
 }
-const ADIRS=[['','Assemblage retenu'],['MULCV SECTEUR','Direction MULCV'],['DMISSA','DMISSA'],['DTC','DTC']];
+const ADIRS=[['','Assemblage retenu'],['MULCV SECTEUR','Direction de Bassam'],['DMISSA','DMISSA'],['DTC','DTC']];
 function dirChips(){if(!ACTES.dirs)return '';
   return `<div class="sec"><h3>Assemblage</h3><div class="chips" id="fAdir">${ADIRS.map(([id,l])=>`<button class="chip ${(S.adir||'')===id?'on':''}" aria-pressed="${(S.adir||'')===id}" data-d="${id}">${esc(l)}</button>`).join('')}</div>
   <div style="font-size:12px;color:var(--mut);margin-top:6px">${S.adir?'Couverture des actes sur les plans de la direction : chaque lot cité dans un ACD est cherché par lotissement, n° de lot et îlot.':'Chaque lot est placé sur un seul plan, celui retenu dans l’assemblage.'}</div></div>`}
@@ -614,6 +619,7 @@ function onLotActeDir(e){
   let c=`<div>${l||'<span class="k">Lot sans numéro</span>'}</div>`;
   if(!pr.ak&&pr.ak!==0)c+='<div style="margin-top:6px"><span class="tag out">Aucun ACD rattaché sur ce plan</span></div>';
   else{c+=`<div><span class="k">ACD sur ce lot</span> : <b>${esc(pr.ac)}</b></div>`;
+    if(!pr.ar){c+=(pr.ai?`<div><span class="k">Îlot écrit dans l’ACD</span> : ${esc(pr.ai)}</div>`:'')+(pr.an?`<div><span class="k">N° arrêté ACD</span> : ${esc(pr.an)}</div>`:'')+(pr.af?`<div><span class="k">N° TF</span> : ${esc(pr.af)}</div>`:'')+(pr.ay?`<div><span class="k">Année</span> : ${esc(pr.ay)}</div>`:'')}
     String(pr.ar||'').split('|').filter(Boolean).slice(0,6).forEach(n=>{const r=ACTES.reg[+n];if(!r)return;
       c+=`<div style="margin-top:5px;border-top:1px solid #e3e8ee;padding-top:4px">${r[3]?'<b>'+esc(r[3])+'</b><br>':''}${r[1]&&r[1]!==pr.i?'<span class="k">Îlot écrit dans l’ACD</span> : '+esc(r[1])+'<br>':''}${r[4]?'<span class="k">N° arrêté ACD</span> : '+esc(r[4])+'<br>':''}${r[5]?'<span class="k">N° TF</span> : '+esc(r[5])+'<br>':''}${r[6]?'<span class="k">Année</span> : '+esc(r[6]):''}</div>`});
     c+=`<div style="margin-top:6px">${tag(ACLAB[pr.ak],ACOL[pr.ak])}</div>`}
