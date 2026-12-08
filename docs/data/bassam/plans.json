@@ -1017,25 +1017,6 @@
 "lotissement": "EBOI"
 },
 {
-"id": 56,
-"barcode": null,
-"nom": "EBOI (2)",
-"type": "NON RENSEIGNÉ",
-"source": "MULCV SECTEUR",
-"arrete": null,
-"appr": null,
-"origine": null,
-"nb_lots": 339,
-"bbox": [
--3.629742,
-5.192636,
--3.623365,
-5.203461
-],
-"conformite": "conforme",
-"lotissement": "EBOI"
-},
-{
 "id": 57,
 "barcode": "a86-00000695",
 "nom": "ECHENE",

@@ -55,7 +55,13 @@ chl = gpd.read_file(G, layer='chevauchement_lot').to_crs(4326)
 chz = gpd.read_file(G, layer='chevauchement_limite').to_crs(4326)
 chp = pyogrio.read_dataframe(G, layer='chevauchement_lotissement', read_geometry=False)
 rep = pyogrio.read_dataframe(G, layer='lotissement_repete', read_geometry=False)
-assert set(C(x) for x in lts.plan_source) == set(pid), 'plans de l\'assemblage et du site différents'
+assert set(C(x) for x in lts.plan_source) <= set(pid), 'plan de l\'assemblage absent du site'
+# plans du site retirés de l'assemblage (ex. EBOI (2), copie d'EBOI) : retirés aussi du site
+retires = {pid[k] for k in set(pid) - set(C(x) for x in lts.plan_source)}
+plans = [p for p in plans if p['id'] not in retires]
+pid = {k: v for k, v in pid.items() if v not in retires}
+ids_b = set(pid.values())
+print('plans retirés du site :', sorted(retires))
 
 # ---------- actes par lot (numéros seulement) ----------
 NOM = 'proprietaire_nom_et_prenoms'
