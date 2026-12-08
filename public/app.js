@@ -160,6 +160,9 @@ function initMap(lots,zonesGJ){
     map.addLayer({id:'chev-lots-line',type:'line',source:'lots',minzoom:14,layout:{visibility:'none'},paint:{'line-color':'#fff','line-width':0.7}});
     map.addLayer({id:'zones-fill',type:'fill',source:'zones',layout:{visibility:'none'},paint:{'fill-color':RED,'fill-opacity':0.28}});
     map.addLayer({id:'zones-line',type:'line',source:'zones',layout:{visibility:'none'},paint:{'line-color':RED,'line-width':2,'line-dasharray':[2,1.5]}});
+    /* limites réelles des lotissements (couche Limite de lotissement) : remplacent la zone générée quand on zoome ou ouvre une zone */
+    map.addSource('limz',{type:'geojson',data:DOSSIER+'limites_lotissements.geojson?v='+Date.now()});
+    map.addLayer({id:'chev-lim',type:'line',source:'limz',layout:{visibility:'none'},filter:['==',['get','z'],'0000'],paint:{'line-color':'#111','line-width':2.4}});
     map.addLayer({id:'zone-sel',type:'line',source:'zones',layout:{visibility:'none'},filter:['==',['get','id'],-1],paint:{'line-color':'#111','line-width':3}});
     map.addLayer({id:'labels',type:'symbol',source:'labels',minzoom:9,layout:{'symbol-sort-key':['get','r'],'text-field':['get','nom'],'text-font':['Open Sans Semibold'],'text-size':12,'text-max-width':9,'text-padding':4},paint:{'text-color':'#0f2a43','text-halo-color':'#fff','text-halo-width':1.6}});
     if(ACTES){
@@ -324,7 +327,7 @@ function applyMap(){
       map.setPaintProperty('lots-fill','fill-color','#b8c2cc');
     }
   }
-  vis('lots-fill',!chev&&B.lots);vis('lots-line',!chev&&!act&&B.contours);vis('chev-lots',chev&&B.lots);vis('chev-lots-line',chev&&B.contours);vis('zones-fill',chev&&B.zones);vis('zones-line',chev&&B.zones);vis('zone-sel',chev&&B.zones);vis('labels',B.noms);
+  vis('lots-fill',!chev&&B.lots);vis('lots-line',!chev&&!act&&B.contours);vis('chev-lots',chev&&B.lots);vis('chev-lots-line',chev&&B.contours);vis('zones-fill',chev&&B.zones);vis('zones-line',chev&&B.zones);vis('zone-sel',false);vis('chev-lim',chev&&B.zones);vis('labels',B.noms);
   if(chev){
     if(S.zone){
       const z=zones.find(x=>x.id===S.zone),tag='|'+S.zone+'|',inz=['in',tag,['coalesce',['get','z'],'']];
@@ -338,7 +341,7 @@ function applyMap(){
       map.setPaintProperty('chev-lots','fill-color',['case',inz,RED,['match',['get','p'],...z.plans.flatMap((id,i)=>[id,ZCOL[i%ZCOL.length]]),'#999']]);
       map.setPaintProperty('chev-lots','fill-opacity',['case',inz,0.85,0.55]);
       map.setLayerZoomRange('chev-lots',0,24);map.setLayerZoomRange('chev-lots-line',13,24);
-      map.setFilter('zone-sel',['==',['get','id'],S.zone]);
+      map.setFilter('chev-lim',['any',...zp.map(id=>['in','|'+id+'|',['coalesce',['get','z'],'']])]);map.setLayerZoomRange('chev-lim',0,24);
       map.setFilter('zones-fill',['==',['get','id'],-1]);map.setFilter('zones-line',['==',['get','id'],-1]);
       map.setFilter('labels',['in',['get','p'],['literal',zp]]);
     }else{
@@ -348,6 +351,10 @@ function applyMap(){
       map.setPaintProperty('chev-lots','fill-color',RED);map.setPaintProperty('chev-lots','fill-opacity',0.75);
       /* vue des zones : pas de lots ni de contours tant qu'on n'a pas zoomé */
       map.setLayerZoomRange('chev-lots',15,24);map.setLayerZoomRange('chev-lots-line',15,24);
+      /* au zoom, la zone générée s'efface au profit des limites des lotissements concernés */
+      map.setLayerZoomRange('zones-fill',0,15);map.setLayerZoomRange('zones-line',0,15);map.setLayerZoomRange('chev-lim',15,24);
+      const zpl=[...new Set(zonesVisibles().flatMap(z=>z.plans))];
+      map.setFilter('chev-lim',zpl.length?['any',...zpl.map(id=>['in','|'+id+'|',['coalesce',['get','z'],'']])]:['==',['get','z'],' ']);
       const zf=(S.paire||S.nat)?['in',['get','id'],['literal',zid.length?zid:[-1]]]:null;
       map.setFilter('zone-sel',['==',['get','id'],-1]);map.setFilter('zones-fill',zf);map.setFilter('zones-line',zf);
       map.setFilter('labels',['in',['get','p'],['literal',[...new Set(zv.flatMap(z=>z.plans)),-1]]]);

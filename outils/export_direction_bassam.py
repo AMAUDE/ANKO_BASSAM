@@ -199,6 +199,17 @@ for r in dl.itertuples():
     g = geom(r.geometry)
     if g: li.append({'type': 'Feature', 'properties': {'lotissement': r.Nom, 'source': SRC, 'conforme': s_(r.conforme) or 'non renseigné',
                      'plans': s_(r.plans), 'nb_lots': int(r.nb_lots or 0)}, 'geometry': g})
+# lien limite -> plans du site (propriété z = |id|id|) pour afficher la limite d'un lotissement en chevauchement
+pl_lim = collections.defaultdict(set)
+for d_ in (lot, emp):
+    for lt_, ps in d_.groupby('lotissement').plan_source: pl_lim[C(lt_)] |= {ID(x) for x in set(ps) if C(x) in pid}
+par_nom = collections.defaultdict(set)
+for p in plans: par_nom[(p['source'], C(p['nom']))].add(p['id'])
+for f in li:
+    pr = f['properties']
+    ids = pl_lim.get(C(pr['lotissement'])) if pr.get('source') == SRC else par_nom.get((pr.get('source'), C(pr['lotissement'])))
+    if ids: pr['z'] = '|' + '|'.join(map(str, sorted(ids))) + '|'
+print('limites reliées à un plan', sum(1 for f in li if f['properties'].get('z')), '/', len(li))
 ecrit_fc('limites_lotissements.geojson', li)
 
 # ---------- actes par direction ----------
