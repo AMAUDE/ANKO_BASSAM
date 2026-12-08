@@ -534,7 +534,7 @@ function detailHTML(){
 function bindSide(){
   const fk=$('#fAk');if(fk)fk.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.k;S.aks.has(t)?S.aks.delete(t):S.aks.add(t);renderSide();applyMap()};
   const da2=$('#dAk');if(da2)da2.ontoggle=()=>{S.akOuv=da2.open};
-  const fd2=$('#fAdir');if(fd2)fd2.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.adir=b.dataset.d||null;S.alot=null;S.q='';document.querySelectorAll('.maplibregl-popup').forEach(x=>x.remove());renderSide();applyMap();hint('');
+  const fd2=$('#fAdir');if(fd2)fd2.onchange=()=>{S.adir=fd2.value||null;S.alot=null;S.q='';document.querySelectorAll('.maplibregl-popup').forEach(x=>x.remove());renderSide();applyMap();hint('');
     const pl=S.adir?plans.filter(p=>p.source===S.adir):plans,bb=allBbox(pl);map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:padCarte()})};
   if(S.mode==='actes'){const q=$('#q');if(q){q.oninput=()=>{S.q=q.value;const bx=$('#boite');if(bx&&S.q){bx.classList.add('ouverte');$('#bh').setAttribute('aria-expanded',true)}refreshList()};
     q.onkeydown=e=>{if(e.key==='Enter'){const r=ACTES.lotissements.filter(x=>x.k.includes(norm(S.q)));if(r.length)selectActes(r[0].idx)}}}
@@ -611,7 +611,7 @@ function onActeClick(e){
 }
 const ADIRS=[['','Assemblage retenu'],['MULCV SECTEUR','Direction de Bassam'],['DMISSA','DMISSA'],['DTC','DTC']];
 function dirChips(){if(!ACTES.dirs)return '';
-  return `<div class="sec"><h3>Assemblage</h3><div class="chips" id="fAdir">${ADIRS.map(([id,l])=>`<button class="chip ${(S.adir||'')===id?'on':''}" aria-pressed="${(S.adir||'')===id}" data-d="${id}">${esc(l)}</button>`).join('')}</div>
+  return `<div class="sec"><h3>Assemblage</h3><select id="fAdir" class="selx" aria-label="Assemblage">${ADIRS.map(([id,l])=>`<option value="${esc(id)}"${(S.adir||'')===id?' selected':''}>${esc(l)}</option>`).join('')}</select>
   <div style="font-size:12px;color:var(--mut);margin-top:6px">${S.adir?'Couverture des actes sur les plans de la direction : chaque lot cité dans un ACD est cherché par lotissement, n° de lot et îlot.':'Chaque lot est placé sur un seul plan, celui retenu dans l’assemblage.'}</div></div>`}
 function onLotActeDir(e){
   const pr=e.features[0].properties||{},p=byId[pr.p];
