@@ -87,8 +87,8 @@ for r in chp.itertuples():
     k = cle_paire(r.lotissement_a, r.lotissement_b)
     g = chl[(chl.lotissement_a.isin([r.lotissement_a, r.lotissement_b])) & (chl.lotissement_b.isin([r.lotissement_a, r.lotissement_b]))]
     pl = uniq([*sorted(set(g.plan_source_a)), *sorted(set(g.plan_source_b))]) or uniq([*str(r.plans_a).split(' ; '), *str(r.plans_b).split(' ; ')])
-    gz = lim_geo.get(k)
-    if gz is None or gz.is_empty: gz = unary_union(list(g.geometry)) if len(g) else None
+    # zone = emprise des lots en conflit (sinon recouvrement des limites), lissée plus bas
+    gz = unary_union(list(g.geometry)) if len(g) else lim_geo.get(k)
     nat = NAT.get(r.nature, 'limites seulement')
     st = dict(a=r.lotissement_a, b=r.lotissement_b, paires=int(r.nb_paires_lots), sup=int(r.nb_superposition), par=int(r.nb_partiel),
               deb=int(r.nb_debord_limite), meme=int(r.nb_meme_numero), acd=int(r.nb_paires_avec_acd))
@@ -159,9 +159,20 @@ for r in lot.itertuples():
 ecrit_fc('lots.geojson', feats_b + autres)
 
 # ---------- zones ----------
-zf = [f for f in garde]
+from shapely.geometry import shape, Polygon, MultiPolygon
+def lisse(g):
+    """Polygone de zone lissé et simplifié, sans creux (calculé en mètres, EPSG:32630)."""
+    if g is None or g.is_empty: return g
+    m = gpd.GeoSeries([g], crs=4326).to_crs(32630).iloc[0]
+    m = m.buffer(15, join_style=1).buffer(-12, join_style=1)
+    ps = [m] if m.geom_type == 'Polygon' else list(getattr(m, 'geoms', []))
+    ps = [Polygon(p.exterior) for p in ps if p.geom_type == 'Polygon' and p.area > 25]
+    m = unary_union(ps).simplify(3)
+    return gpd.GeoSeries([m], crs=32630).to_crs(4326).iloc[0]
+for f in garde: f['geometry'] = geom(lisse(shape(f['geometry'])))
+zf = [f for f in garde if f['geometry']]
 for z in zones_b:
-    g = geom(z.pop('_g'))
+    g = geom(lisse(z.pop('_g')))
     if g: zf.append({'type': 'Feature', 'properties': z, 'geometry': g})
 ecrit_fc('zones.geojson', zf)
 
@@ -171,7 +182,11 @@ for p in plans:
     if p['source'] != SRC: continue
     r = lt[C(p['nom'])]
     p['nb_lots'] = int(r.nb_lots)
-    p['conformite'] = {'OUI': 'conforme', 'NON': 'non_conforme'}.get(s_(r.conforme))
+    cf = s_(r.conforme)
+    if ';' in cf:   # plan couvert par plusieurs limites (OUI et NON) : valeur de la majorité de ses lots
+        cc = lot[(lot.plan_source == r.plan_source) & lot.conforme.isin(['OUI', 'NON'])].conforme.value_counts()
+        cf = cc.index[0] if len(cc) else ''
+    p['conformite'] = {'OUI': 'conforme', 'NON': 'non_conforme'}.get(cf)
     p['lotissement'] = s_(r.lotissement)
     if p['id'] in bb: p['bbox'] = [round(v, 6) for v in bb[p['id']]]
 json.dump(plans, open(os.path.join(D, 'plans.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)

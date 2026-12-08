@@ -30,7 +30,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 /* ====== état ====== */
-const S={mode:'overview',q:'',types:new Set(),arr:'all',srcs:new Set(),cdir:null,confs:new Set([0,1,2]),sel:null,zone:null,counts:{}};
+const S={mode:'overview',q:'',types:new Set(),arr:'all',srcs:new Set([2]),paire:'MULCV SECTEUR ↔ MULCV SECTEUR',adir:'MULCV SECTEUR',cdir:null,confs:new Set([0,1,2]),sel:null,zone:null,counts:{}};
 let plans=[],byId={},zones=[],map,loaded=false;
 let LOC=null,PFX='',DOSSIER='';
 /* Plateforme dédiée à une seule localité (ex. bassam/index.html) : window.ANKO_LOCALITE, et vue Actes si window.ANKO_ACTES */
@@ -72,7 +72,7 @@ function changerLocalite(id){
   if(map){map.remove();map=null}
   loaded=false;plans=[];byId={};zones=[];cmtTarget=null;
   for(const k of Object.keys(COUCHES_VIS))delete COUCHES_VIS[k];
-  Object.assign(S,{mode:'overview',q:'',types:new Set(),arr:'all',srcs:new Set(),cdir:null,confs:new Set([0,1,2]),sel:null,zone:null,paire:null,nat:null});
+  Object.assign(S,{mode:'overview',q:'',types:new Set(),arr:'all',srcs:new Set([2]),adir:'MULCV SECTEUR',cdir:null,confs:new Set([0,1,2]),sel:null,zone:null,paire:'MULCV SECTEUR ↔ MULCV SECTEUR',nat:null});
   $('#side').innerHTML='';$('#legend').innerHTML='';$('#couches').hidden=true;$('#couches').innerHTML='';hint('');
   const ld=$('#loader');ld.textContent='Chargement de '+(id||'')+'…';ld.style.display='';
   boot(id);
@@ -113,11 +113,13 @@ const TUILES={
   osm:{tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],maxzoom:19,attr:'© contributeurs OpenStreetMap'},
   esri_sat:{tiles:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}'],maxzoom:19,attr:'Esri, Maxar, Earthstar Geographics'},
   esri_ref:{tiles:[ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],maxzoom:19,attr:'Esri'},
+  pud:{tiles:[location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'')+'data/bassam/pud/{z}/{x}/{y}.webp'],maxzoom:16,attr:'PUD de Grand-Bassam'},
   esri_routes:{tiles:[ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],maxzoom:19,attr:'Esri'}
 };
 const FONDS=[
   {id:'plan',nom:'Plan clair',groupe:'Plans',couches:['esri_gris']},
   {id:'rues',nom:'Rues',groupe:'Plans',couches:['esri_rues']},
+  {id:'pud',nom:'PUD de Bassam',groupe:'Plans',couches:['esri_gris','pud']},
   {id:'osm',nom:'OpenStreetMap',groupe:'Imagerie',couches:['osm']},
   {id:'sat',nom:'Esri Satellite',groupe:'Imagerie',couches:['esri_sat']},
   {id:'hyb',nom:'Esri Hybride',groupe:'Imagerie',couches:['esri_sat','esri_routes','esri_ref']}
@@ -249,7 +251,7 @@ const BASE=[
   {id:'zones',nom:'Zones de chevauchement',couleur:RED,calques:['zones-fill','zones-line','zone-sel']},
   ...(AVEC_ACTES?[{id:'actes',nom:'Lots avec ACD (vue Actes)',couleur:'#2e9e6b',calques:['actes-fill','actes-line','actes-sel']}]:[])
 ];
-const BASE_VIS={lots:true,contours:true,noms:true,zones:true,actes:true};
+const BASE_VIS={lots:true,contours:false,noms:true,zones:true,actes:true};
 const GROUPES_OUVERTS={};
 function groupesCouches(){
   const g=[{nom:'Lotissements',base:true,couches:BASE}],idx={};
@@ -354,7 +356,7 @@ function legend(){
   if(S.mode==='overview')h=typeVisible()?'<b>'+esc(CFG.categories.type.titre)+'</b>'+TYPE_LAB.map((t,i)=>row(TYPE_COL[i],t)).join(''):'<b>Lotissements</b>'+row(BLEU,'Lotissement')+'<div class="note">Cliquez un type de plan ou un lotissement pour voir son type</div>';
   else if(S.mode==='conf')h='<b>'+esc(CFG.categories.conformite.titre)+'</b>'+[1,0,2].filter(i=>i<2||plans.some(p=>p.cf===2)).map(i=>row(CONF_COL[i],CONF_LAB[i])).join('')+(CFG.categories.conformite.note?'<div class="note">'+esc(CFG.categories.conformite.note)+'</div>':'');
   else if(S.mode==='direction')h='<b>'+esc(CFG.categories.direction.titre)+'</b>'+SRC_LAB.map((t,i)=>row(SRC_COL[i],t)).join('');
-  else if(S.mode==='actes')h='<b>Lots portant un ACD'+(S.adir&&ACTES.dirs?' · plans '+esc(ACTES.dirs[S.adir].libelle):'')+'</b>'+ACLAB.map((t,i)=>row(ACOL[i],t)).join('')+row('#b8c2cc','Lot sans ACD rattaché')+'<div class="note">Un lot par numéro cité dans un ACD signé</div>';
+  else if(S.mode==='actes')h='<b>Lots portant un ACD'+(S.adir&&ACTES.dirs?' · plans '+esc(ACTES.dirs[S.adir].libelle):'')+'</b>'+ACLAB.slice(0,3).map((t,i)=>row(ACOL[i],t)).join('')+row('#b8c2cc','Lot sans ACD rattaché (ou rattachement incertain)')+'<div class="note">Un lot par numéro cité dans un ACD signé</div>';
   else h='<b>Chevauchement</b>'+(S.zone?row(RED,'Lots qui se chevauchent')+zones.find(x=>x.id===S.zone).plans.slice(0,4).map((id,i)=>row(ZCOL[i],esc(byId[id]?byId[id].nom:'Lotissement '+ZLET[i])+' (autres lots)')).join('')+'<div class="note">Seuls les lotissements de la zone sont affichés</div>':row(RED,'Zone de chevauchement'))+(S.zone?'':'<div class="note">Zoomez pour voir les lots en conflit</div>');
     const lg=$('#legend');
   lg.innerHTML=`<button class="ph" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Légende<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="pb">${h}${legendeCouches()}</div>`;
@@ -449,8 +451,6 @@ function confHTML_(plans,dirN){
   <div class="sec"><details class="boite grpc" id="dConfAll" ${S.confAllOuv?'open':''}><summary class="bh">Filtres et tableaux de conformité<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tbx grpx">
   <div class="sec sub"><details class="boite" id="dCdir" ${S.cdirOuv?'open':''}><summary class="bh">Conformité selon la direction${S.cdir!=null?' · '+esc(SRC_LAB[S.cdir]):''}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tbx">${filtresActifs()?`<div class="sech" style="justify-content:flex-end">${resetBtn()}</div>`:''}<div class="chips" id="fCdir">${[0,1,2].filter(i=>dirN[i]>0).map(i=>`<button class="chip ${S.cdir===i?'on':''}" aria-pressed="${S.cdir===i}" data-s="${i}"><i style="background:${SRC_COL[i]}"></i>${SRC_LAB[i]} <b>${dirN[i]}</b></button>`).join('')}</div></div></details></div>
   <div class="sec sub"><details class="boite" id="dConf" ${S.confOuv?'open':''}><summary class="bh">Filtrer par conformité${S.confs.size<3?' · '+[...S.confs].map(i=>esc(CONF_LAB[i])).join(', '):''}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tbx"><div class="chips" id="fConf">${idx.map(i=>`<button class="chip ${S.confs.has(i)?'on':''}" aria-pressed="${S.confs.has(i)}" data-c="${i}"><i style="background:${CONF_COL[i]}"></i>${CONF_LAB[i]} <b>${n[i]}</b></button>`).join('')}</div></div></details></div>
-  <div class="sec sub"><details class="boite tb"><summary class="bh">${esc(CFG.categories.conformite.titre)} × ${esc(CFG.categories.direction.titre)}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tbx"><table>${head}${[0,1,2].map(s=>row(SRC_LAB[s],p=>p.s===s)).join('')}</table></div></details></div>
-  <div class="sec sub"><details class="boite tb"><summary class="bh">${esc(CFG.categories.conformite.titre)} × ${esc(CFG.categories.type.titre)}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tbx"><table>${head}${[0,1,2].map(s=>row(TYPE_LAB[s],p=>p.t===s)).join('')}</table></div></details></div>
   </div></details></div>
   <div class="sec"><h3>Rechercher</h3><input type="search" id="q" aria-label="Rechercher un lotissement par nom" placeholder="Nom du lotissement…" value="${esc(S.q)}" autocomplete="off"></div>
   ${S.sel?detailHTML():''}
@@ -493,7 +493,6 @@ function chevHTML(){
   return `<div class="sec"><div class="kpi kpi-loc"><b>${ids.size}</b><span>lotissement${ids.size>1?'s':''} concerné${ids.size>1?'s':''} par un chevauchement</span></div></div>
   <div class="sec"><div class="sech"><h3>Chevauchements par direction</h3>${S.paire||S.nat?'<button class="lnk" id="reset">↺ Tous</button>':''}</div>
     <div class="chips" id="fPaire">${PAIRES().map(x=>`<button class="chip ${S.paire===x.id?'on':''}" aria-pressed="${S.paire===x.id}" data-pa="${esc(x.id)}">${esc(x.lib)} <b>${x.n}</b></button>`).join('')}</div></div>
-  ${zones.some(z=>z.nature)?`<div class="sec"><h3>Nature du chevauchement</h3><div class="chips" id="fNat">${NATURES.filter(x=>zones.some(z=>z.nature===x.id&&(!S.paire||paireZone(z)===S.paire))).map(x=>{const n=zones.filter(z=>z.nature===x.id&&(!S.paire||paireZone(z)===S.paire)).length;return `<button class="chip ${S.nat===x.id?'on':''}" aria-pressed="${S.nat===x.id}" data-na="${esc(x.id)}">${esc(x.lib)} <b>${n}</b></button>`}).join('')}</div></div>`:''}
   <div style="font-size:12px;color:var(--mut);margin:-4px 0 10px">Chaque direction est montrée avec les chevauchements entre ses propres plans. Direction de Bassam : chevauchements repérés à partir de la couche Limite de lotissement, lot par lot.</div>
   <div class="sec"><div class="boite ${S.liste||S.paire||S.nat?'ouverte':''}" id="boite"><button class="bh" id="bh" aria-expanded="${!!(S.liste||S.paire||S.nat)}" aria-controls="list"><span id="lhz">Zones de chevauchement</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="list" id="list"></div></div></div>`;
 }
@@ -587,7 +586,7 @@ function refreshList(){
 
 
 /* ====== vue Actes (ACD signés rattachés aux lots) ====== */
-const ACOL=['#2e9e6b','#1f6fd1','#d9342b','#f0a030'];
+const ACOL=['#2e9e6b','#1f6fd1','#d9342b','#b8c2cc'];
 const ACLAB=['Un ACD, rattaché','Plusieurs ACD, même titulaire','Plusieurs ACD, titulaires différents','Rattachement incertain (îlot différent ou non lu)'];
 S.aks=new Set([0,1,2,3]);S.alot=null;
 const fmt=n=>Number(n||0).toLocaleString('fr-FR');
@@ -647,8 +646,6 @@ function actesDirHTML(){
   <div class="sec"><div class="kpi kpi-loc"><b>${o.plans_avec_acd} / ${o.plans}</b><span>plans ${esc(o.libelle)} concernés par des actes</span></div>
     <div class="kpis" style="margin-top:8px"><div class="kpi"><b style="color:${ACOL[0]}">${avec}</b><span>lotissements avec actes trouvés sur le plan</span></div><div class="kpi"><b>${fmt(o.lots_avec_acd)}</b><span>lots du plan portant un ACD</span></div><div class="kpi"><b>${Math.round(T.tr/tot*100)} %</b><span>des ${fmt(tot)} lots cités trouvés</span></div></div>
     <div class="bar"><div style="width:${T.tr/tot*100}%;background:${ACOL[0]}"></div><div style="width:${T.intr/tot*100}%;background:#f0a030"></div><div style="width:${(tot-T.tr-T.intr)/tot*100}%;background:#9aa5b1"></div></div>
-    <div style="font-size:12px;color:var(--mut)">Vert : lots cités trouvés sur un plan ${esc(o.libelle)} (${fmt(T.tr)}). Orange : lotissement présent mais n° de lot absent du plan (${fmt(T.intr)}). Gris : pas de plan ${esc(o.libelle)} pour ce lotissement (${fmt(tot-T.tr-T.intr)}). Un lot sans n° sur le plan ne peut pas être rattaché.</div></div>
-  <div class="sec"><details class="boite" id="dAk" ${S.akOuv?'open':''}><summary class="bh">Filtrer les lots${S.aks.size<4?' · '+S.aks.size+' sur 4':''}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tbx"><div class="chips" id="fAk">${[0,1,2,3].map(i=>`<button class="chip ${S.aks.has(i)?'on':''}" aria-pressed="${S.aks.has(i)}" data-k="${i}"><i style="background:${ACOL[i]}"></i>${ACLAB[i]}</button>`).join('')}</div></div></details></div>
   <div class="sec"><h3>Rechercher</h3><input type="search" id="q" aria-label="Rechercher un lotissement" placeholder="Nom du lotissement…" value="${esc(S.q)}" autocomplete="off"></div>
   ${det}
   <div class="sec"><div class="boite ${S.liste||S.q?'ouverte':''}" id="boite"><button class="bh" id="bh" aria-expanded="${!!(S.liste||S.q)}" aria-controls="list"><span id="lh">Lotissements</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="list" id="list"></div></div></div>`;
@@ -678,7 +675,6 @@ function actesHTML(){
     <div class="kpis" style="margin-top:8px"><div class="kpi"><b style="color:${ACOL[0]}">${fmt(T.rattache)}</b><span>rattachés à un lot de la carte</span></div><div class="kpi"><b style="color:#c77700">${fmt(T.incertain)}</b><span>rattachement incertain</span></div><div class="kpi"><b style="color:#5f6b78">${fmt(non)}</b><span>non rattachés</span></div></div>
     <div class="bar">${seg.map(([n,c])=>`<div style="width:${n/tot*100}%;background:${c}"></div>`).join('')}</div>
     <div style="font-size:12px;color:var(--mut)">Source : ${esc(ACTES.source)}, ${esc(ACTES.periode)}. Non rattachés : ${fmt(T.introuvable)} lots introuvables sur la carte, ${fmt(T.sans_geometrie)} dans un lotissement non cartographié, ${fmt((T.ambigu||0)+(T.non_renseigne||0))} sans lotissement, sans n° de lot ou ambigus. ${ACTES.noms?(ACTES.numeros?"Au clic sur un lot : demandeur, n° d'arrêté ACD et n° de titre foncier.":'Au clic sur un lot : nom du demandeur.'):'Aucun nom publié.'} Aucun contact n'est publié.</div></div>
-  <div class="sec"><details class="boite" id="dAk" ${S.akOuv?'open':''}><summary class="bh">Filtrer les lots${S.aks.size<4?' · '+S.aks.size+' sur 4':''}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tbx"><div class="chips" id="fAk">${[0,1,2,3].map(i=>`<button class="chip ${S.aks.has(i)?'on':''}" aria-pressed="${S.aks.has(i)}" data-k="${i}"><i style="background:${ACOL[i]}"></i>${ACLAB[i]} <b>${fmt(nk[i])}</b></button>`).join('')}</div></div></details></div>
   <div class="sec"><h3>Rechercher</h3><input type="search" id="q" aria-label="Rechercher un lotissement cité dans les ACD" placeholder="Nom du lotissement…" value="${esc(S.q)}" autocomplete="off"></div>
   ${det}
   <div class="sec"><div class="boite ${S.liste||S.q?'ouverte':''}" id="boite"><button class="bh" id="bh" aria-expanded="${!!(S.liste||S.q)}" aria-controls="list"><span id="lh">Lotissements</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="list" id="list"></div></div></div>`;
