@@ -328,16 +328,20 @@ function applyMap(){
       const z=zones.find(x=>x.id===S.zone),tag='|'+S.zone+'|',inz=['in',tag,['coalesce',['get','z'],'']];
       const zp=z.plans.length?z.plans:[-1];
       map.setFilter('chev-lots',['in',['get','p'],['literal',zp]]);map.setFilter('chev-lots-line',['in',['get','p'],['literal',zp]]);
-      map.setPaintProperty('chev-lots','fill-color',['match',['get','p'],...z.plans.flatMap((id,i)=>[id,ZCOL[i]]),'#999']);
-      map.setPaintProperty('chev-lots','fill-opacity',['case',inz,0.85,0.15]);
+      /* zone choisie : seuls ses lotissements ; lots en conflit en rouge, autres lots de chaque lotissement à sa couleur */
+      map.setPaintProperty('chev-lots','fill-color',['case',inz,RED,['match',['get','p'],...z.plans.flatMap((id,i)=>[id,ZCOL[i%ZCOL.length]]),'#999']]);
+      map.setPaintProperty('chev-lots','fill-opacity',['case',inz,0.85,0.55]);
+      map.setLayerZoomRange('chev-lots',0,24);map.setLayerZoomRange('chev-lots-line',13,24);
       map.setFilter('zone-sel',['==',['get','id'],S.zone]);
-      map.setFilter('zones-fill',['!=',['get','id'],S.zone]);map.setFilter('zones-line',['!=',['get','id'],S.zone]);
+      map.setFilter('zones-fill',['==',['get','id'],-1]);map.setFilter('zones-line',['==',['get','id'],-1]);
       map.setFilter('labels',['in',['get','p'],['literal',zp]]);
     }else{
       const zv=zonesVisibles(),zid=zv.map(z=>z.id);
       const fl=(S.paire||S.nat)?(zid.length?['any',...zid.map(id=>['in','|'+id+'|',['coalesce',['get','z'],'']])]:['==',1,0]):['has','z'];
       map.setFilter('chev-lots',fl);map.setFilter('chev-lots-line',fl);
       map.setPaintProperty('chev-lots','fill-color',RED);map.setPaintProperty('chev-lots','fill-opacity',0.75);
+      /* vue des zones : pas de lots ni de contours tant qu'on n'a pas zoomé */
+      map.setLayerZoomRange('chev-lots',15,24);map.setLayerZoomRange('chev-lots-line',15,24);
       const zf=(S.paire||S.nat)?['in',['get','id'],['literal',zid.length?zid:[-1]]]:null;
       map.setFilter('zone-sel',['==',['get','id'],-1]);map.setFilter('zones-fill',zf);map.setFilter('zones-line',zf);
       map.setFilter('labels',['in',['get','p'],['literal',[...new Set(zv.flatMap(z=>z.plans)),-1]]]);
@@ -351,7 +355,7 @@ function legend(){
   else if(S.mode==='conf')h='<b>'+esc(CFG.categories.conformite.titre)+'</b>'+[1,0,2].filter(i=>i<2||plans.some(p=>p.cf===2)).map(i=>row(CONF_COL[i],CONF_LAB[i])).join('')+(CFG.categories.conformite.note?'<div class="note">'+esc(CFG.categories.conformite.note)+'</div>':'');
   else if(S.mode==='direction')h='<b>'+esc(CFG.categories.direction.titre)+'</b>'+SRC_LAB.map((t,i)=>row(SRC_COL[i],t)).join('');
   else if(S.mode==='actes')h='<b>Lots portant un ACD'+(S.adir&&ACTES.dirs?' · plans '+esc(ACTES.dirs[S.adir].libelle):'')+'</b>'+ACLAB.map((t,i)=>row(ACOL[i],t)).join('')+row('#b8c2cc','Lot sans ACD rattaché')+'<div class="note">Un lot par numéro cité dans un ACD signé</div>';
-  else h='<b>Chevauchement</b>'+row(RED,'Zone de chevauchement')+(S.zone?ZCOL.map((c,i)=>row(c,'Lotissement '+ZLET[i])).join('')+'<div class="note">Zoomez pour voir les lots</div>':'<div class="note">Zoomez pour voir les lots en conflit</div>');
+  else h='<b>Chevauchement</b>'+(S.zone?row(RED,'Lots qui se chevauchent')+zones.find(x=>x.id===S.zone).plans.slice(0,4).map((id,i)=>row(ZCOL[i],esc(byId[id]?byId[id].nom:'Lotissement '+ZLET[i])+' (autres lots)')).join('')+'<div class="note">Seuls les lotissements de la zone sont affichés</div>':row(RED,'Zone de chevauchement'))+(S.zone?'':'<div class="note">Zoomez pour voir les lots en conflit</div>');
     const lg=$('#legend');
   lg.innerHTML=`<button class="ph" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Légende<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="pb">${h}${legendeCouches()}</div>`;
   bindReplier(lg);
@@ -376,9 +380,9 @@ function clearSel(){S.sel=null;S.q='';renderSide();applyMap();hint('');const b=a
 function selectZone(id){
   S.zone=id;const z=zones.find(x=>x.id===id);renderSide();applyMap();
   map.fitBounds([[z.bbox[0],z.bbox[1]],[z.bbox[2],z.bbox[3]]],{padding:90,maxZoom:17.5,duration:900});
-  hint(map.getZoom()<14?'Zoomez pour voir les lots qui se chevauchent':'');
+  hint('');
 }
-function zoomHint(){if(S.mode==='chev'&&S.zone)hint(map.getZoom()<14?'Zoomez pour voir les lots qui se chevauchent':'')}
+function zoomHint(){}
 function clearZone(){S.zone=null;renderSide();applyMap();hint('');const b=allBbox(plans);map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:padCarte()})}
 window.selectPlan=selectPlan;
 
