@@ -222,3 +222,4 @@ details.grpc .sec.sub{margin:0;padding:0;border:0}
 .selx{width:100%;min-height:42px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:10px 36px 10px 12px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235d6b7c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:600}
 .selx:focus{outline:none;border-color:var(--accent,#1f6fd1);box-shadow:0 0 0 3px rgba(31,111,209,.18)}
 .sw-pud{background:linear-gradient(135deg,#f3e3b5,#e9a6a0 45%,#9fc7a0)}
+#legend .lgc{display:flex;align-items:center;gap:6px;cursor:pointer;margin:3px 0}#legend .lgc input{margin:0;accent-color:#0f2a43}#legend .lgc i{flex:none}
