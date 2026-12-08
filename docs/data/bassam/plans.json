@@ -119,7 +119,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 930,
+"nb_lots": 927,
 "bbox": [
 -3.777761,
 5.222547,
@@ -138,7 +138,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 1919,
+"nb_lots": 1917,
 "bbox": [
 -3.794363,
 5.211616,
@@ -415,7 +415,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 1301,
+"nb_lots": 1300,
 "bbox": [
 -3.760695,
 5.21029,
@@ -1025,7 +1025,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 340,
+"nb_lots": 339,
 "bbox": [
 -3.629742,
 5.192636,
@@ -1732,7 +1732,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 455,
+"nb_lots": 434,
 "bbox": [
 -3.766571,
 5.221,
@@ -2011,7 +2011,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 1544,
+"nb_lots": 1543,
 "bbox": [
 -3.790404,
 5.246317,
@@ -2037,7 +2037,7 @@
 -3.66634,
 5.193094
 ],
-"conformite": null,
+"conformite": "conforme",
 "lotissement": "OCEAN CANAL"
 },
 {
@@ -2307,7 +2307,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 920,
+"nb_lots": 919,
 "bbox": [
 -3.84288,
 5.239232,
@@ -2473,7 +2473,7 @@
 "arrete": null,
 "appr": null,
 "origine": null,
-"nb_lots": 337,
+"nb_lots": 317,
 "bbox": [
 -3.8351,
 5.217879,

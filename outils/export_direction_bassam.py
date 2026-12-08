@@ -89,8 +89,8 @@ for r in chp.itertuples():
     zones_b.append(dict(id=nz, plans=[ID(x) for x in pl], conflit=bool(r.nb_paires_lots), type_chev=nat, direction=SRC, st=st, _g=gz))
     for u in [*g.uid_a, *g.uid_b]: z_lot[u].add(nz)
     nz += 1
-# plans repetes dans une meme limite (ex. EBOI / EBOI (2))
-for r in rep[rep.lotissement_a == rep.lotissement_b].itertuples():
+# plans repetes dans une meme limite (ex. EBOI / EBOI (2)) : copie du meme plan, pas un chevauchement (decision du 08/12/2026)
+for r in rep.iloc[0:0].itertuples():
     a, b = lot[lot.plan_source == r.plan_a], lot[lot.plan_source == r.plan_b]
     gz = unary_union(list(a.geometry)).intersection(unary_union(list(b.geometry)))
     tous = lot[lot.plan_source.isin([r.plan_a, r.plan_b]) & lot.superpose_avec.notna()]
